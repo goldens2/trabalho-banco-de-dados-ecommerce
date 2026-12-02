@@ -36,3 +36,5 @@ campos apropriados para estabelecer a conexão segura.
 4. Execute o script `autoteste_ecommerce.py` para validar a estrutura relacional.
 5. Teste as abas de **Realizar Compra (ACID)** e **Consultar Venda (JOINs)**
 
+## Importante
+Todo o setup do código que envolviam os campos de ip/nome/senha foram omitidos por segurança!
