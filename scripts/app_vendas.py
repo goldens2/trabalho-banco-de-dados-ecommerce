@@ -88,15 +88,15 @@ def executar_compra(cpf, rotulo, cod_produto, qtd):
             (num_pedido, int(cod_produto), int(qtd), prod['preco'])
         )
 
-        # 4. Dá baixa no estoque (Aqui o banco vai testar a regra CHECK (estoque >= 0))
+        
         cursor.execute("UPDATE PRODUTO SET estoque = estoque - %s WHERE codigo = %s", (int(qtd), int(cod_produto)))
 
-        # 5. Se tudo deu certo, COMMIT!
+        # 5. momento da oração 
         conn.commit()
         return f"✅ Sucesso! Pedido Nº {num_pedido} gerado. Estoque atualizado."
 
     except mysql.connector.Error as err:
-        # 6. Deu erro (ex: tentou comprar mais do que tem)? ROLLBACK!
+        # 6. Se deus é bom e o diabo não presta, vai dar rollback
         conn.rollback()
         return f"❌ ERRO NO BANCO (CHECK falhou): {err}\n\n🔄 ROLLBACK EXECUTADO: O pedido foi cancelado e o estoque mantido."
     except Exception as e:
